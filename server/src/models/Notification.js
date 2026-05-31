@@ -1,0 +1,1 @@
+import mongoose from "mongoose"; const schema=new mongoose.Schema({owner:{type:String,required:true,index:true},workflow:String,execution:String,type:String,title:String,message:String,read:{type:Boolean,default:false}},{timestamps:true}); export const Notification=mongoose.model("Notification",schema);

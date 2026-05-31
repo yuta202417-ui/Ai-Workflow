@@ -1,0 +1,1 @@
+import{emitUserNotification}from"../config/socket.js";import{createNotification,listNotifications}from"../repositories/notificationRepository.js";export async function create(data){const item=await createNotification(data);emitUserNotification(data.owner,item);return item}export async function list(owner){return listNotifications(owner)}

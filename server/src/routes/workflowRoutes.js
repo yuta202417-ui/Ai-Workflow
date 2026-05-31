@@ -1,0 +1,18 @@
+import { Router } from "express";
+import * as controller from "../controllers/workflowController.js";
+import { requireAuth } from "../middleware/auth.js";
+import { validate } from "../middleware/validate.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+import { generateValidators, workflowValidators } from "../validators/workflowValidators.js";
+import { start } from "../controllers/executionController.js";
+export const workflowRouter = Router();
+workflowRouter.use(requireAuth);
+workflowRouter.get("/dashboard", asyncHandler(controller.dashboard));
+workflowRouter.get("/", asyncHandler(controller.list));
+workflowRouter.post("/", workflowValidators, validate, asyncHandler(controller.create));
+workflowRouter.post("/generate", generateValidators, validate, asyncHandler(controller.generate));
+workflowRouter.get("/:id", asyncHandler(controller.get));
+workflowRouter.put("/:id", workflowValidators, validate, asyncHandler(controller.update));
+workflowRouter.post("/:id/duplicate", asyncHandler(controller.duplicate));
+workflowRouter.post("/:id/execute", asyncHandler(start));
+workflowRouter.delete("/:id", asyncHandler(controller.remove));

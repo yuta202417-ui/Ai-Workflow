@@ -1,0 +1,1 @@
+import { api } from "./api"; export const listIntegrations=async()=>(await api.get("/integrations")).data.data; export const configureIntegration=async(input)=>(await api.post("/integrations",input)).data.data;

@@ -1,0 +1,2 @@
+import { AppShell } from "../components/AppShell"; import { ProtectedRoute } from "../components/ProtectedRoute"; import { useAuthStore } from "../store/authStore";
+export default function SettingsPage() { const user = useAuthStore((state) => state.user); return <ProtectedRoute><AppShell><h1 className="text-3xl font-bold">Settings</h1><div className="panel mt-6 max-w-xl"><p className="font-bold">{user?.name}</p><p className="muted mt-1">{user?.email}</p><p className="muted mt-1 capitalize">Role: {user?.role}</p></div></AppShell></ProtectedRoute>; }

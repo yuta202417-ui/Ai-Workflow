@@ -1,0 +1,1 @@
+export async function validationAgent({ output }) { if (!output?.executed) throw Object.assign(new Error("Required execution output is missing"), { code: "MISSING_FIELDS" }); return { valid: true }; }

@@ -1,0 +1,1 @@
+import{Router}from"express";import{get}from"../controllers/notificationController.js";import{requireAuth}from"../middleware/auth.js";import{asyncHandler}from"../utils/asyncHandler.js";export const notificationRouter=Router();notificationRouter.use(requireAuth);notificationRouter.get("/",asyncHandler(get));

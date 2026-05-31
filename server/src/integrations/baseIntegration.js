@@ -1,0 +1,1 @@
+export class BaseIntegration{constructor(provider){this.provider=provider} async execute(){throw new Error("Provider action is not implemented")} notConnected(){throw Object.assign(new Error(`${this.provider} integration is not connected`),{code:"INTEGRATION_NOT_CONNECTED"})}}

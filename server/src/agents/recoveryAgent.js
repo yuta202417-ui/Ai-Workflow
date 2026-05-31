@@ -1,0 +1,1 @@
+export function recoveryAgent(error) { const classification = error.code || (error.status === 429 ? "RATE_LIMIT" : "API_FAILURE"); return { classification, action: ["RATE_LIMIT", "TRANSIENT"].includes(classification) ? "retry_with_backoff" : "escalate" }; }

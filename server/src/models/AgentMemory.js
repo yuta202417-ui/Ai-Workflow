@@ -1,0 +1,1 @@
+import mongoose from "mongoose"; const schema=new mongoose.Schema({workflow:{type:String,required:true,index:true},execution:{type:String,required:true,index:true},agent:{type:String,required:true},key:{type:String,required:true},value:{type:mongoose.Schema.Types.Mixed},confidence:Number},{timestamps:true}); export const AgentMemory=mongoose.model("AgentMemory",schema);
